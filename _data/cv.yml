@@ -156,8 +156,8 @@ cv:
         details: Evaluator, ELLIS PhD Program, 2026-2027 recruiting round
       - label: 2026
         details: Organizing Committee, CV4GOOD workshop at ECCV 2026
-      - label: 2026
-        details: Publicity Chair and Volunteers Chair, Greeks in AI 2026
+      - label: "2025, 2026"
+        details: Publicity Chair and Volunteers Chair, Greeks in AI
       - label: Conference reviewing
         details: CVPR, ICCV, ECCV, NeurIPS, ICLR, AAAI, EMNLP, WACV, BMVC, IGARSS, CAI
       - label: Journal reviewing
