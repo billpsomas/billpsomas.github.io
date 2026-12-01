@@ -144,6 +144,11 @@ ninja.data = [{
           description: "I was invited to serve as an Area Chair at ICML 2027.",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_17/";
+            },},{id: "news-research-visit-at-aimagelab-unimore",
+          title: 'Research Visit at AImageLab, UNIMORE',
+          description: "I started a one-month MSCA secondment at AImageLab, University of Modena and Reggio Emilia.",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_21/";
             },},{id: "teachings-advanced-deep-learning",
           title: 'Advanced Deep Learning',
           description: "Advanced Deep Learning (BEV033DLA) covers the algorithmic and theoretical foundations of deep neural networks, in the Open Informatics master’s program at CTU in Prague.",
