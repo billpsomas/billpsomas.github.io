@@ -9,7 +9,14 @@ ninja.data = [{
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-news",
+  },{id: "nav-ravioli",
+          title: "ravioli",
+          description: "My Marie Skłodowska-Curie Postdoctoral Fellowship on retrieval-augmented vision-language models for open-vocabulary localization.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/ravioli/";
+          },
+        },{id: "nav-news",
           title: "news",
           description: "",
           section: "Navigation",
