@@ -259,3 +259,59 @@ ul.task-list input[type="checkbox"] {
 .d2h-diff-table {
   position: relative;
 }
+
+// EU funding acknowledgement (MSCA grant agreement, Article 17)
+
+.eu-funding {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  .eu-emblem {
+    flex: 0 0 auto;
+    width: 120px;
+    height: auto;
+  }
+
+  p {
+    margin-bottom: 0;
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .eu-funding {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+// RAVIOLI project fact sheet
+
+.project-facts {
+  margin-bottom: 1.5rem;
+
+  td {
+    padding: 0.35rem 1rem 0.35rem 0;
+    vertical-align: top;
+  }
+
+  td:first-child {
+    white-space: nowrap;
+    color: var(--global-text-color);
+  }
+
+  a {
+    color: var(--global-theme-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: underline;
+    }
+  }
+}

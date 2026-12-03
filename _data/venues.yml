@@ -2,6 +2,10 @@
   url: "https://arxiv.org"
   color: "#B31B1B"
 
+"EACL":
+  url: "https://eacl.org"
+  color: "#4C96B7"
+
 "ICLR":
   url: "https://iclr.cc"
   color: "#4C96B7"
