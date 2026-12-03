@@ -7,10 +7,10 @@
 # into the built page instead.
 #
 # `venue` is matched against `_data/venues.yml` for the badge colour; an unknown
-# venue still renders, just in the neutral colour. `stars` and `forks` are a
-# snapshot taken by hand (2026-12-03) — refresh them when you think of it, or
-# delete the keys and the card leaves the counts out. Omit `language` for a
-# repository that has no code pushed yet.
+# venue still renders, just in the neutral colour. `stars` and `forks` are kept
+# current by `.github/workflows/update-repo-stats.yml`, which runs weekly and
+# rewrites those two keys in place; add a repository without them and the next
+# run fills them in. Omit `language` for a repository with no code pushed yet.
 
 repos:
   - repo: TilemahosAravanis/MySAM

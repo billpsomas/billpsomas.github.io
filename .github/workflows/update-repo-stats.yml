@@ -1,0 +1,71 @@
+name: Update Repository Stars
+
+on:
+  schedule:
+    # Weekly. Star counts move slowly, and the repositories page is rebuilt
+    # from _data/repositories.yml on every deploy anyway. 03:00 rather than
+    # 00:00 so this does not race update-citations.yml for the same push.
+    - cron: "0 3 * * 1" # Monday
+  workflow_dispatch:
+
+# contents: write -> push the refreshed _data/repositories.yml
+# actions:  write -> dispatch the deploy workflow after pushing (see last step)
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  update-repo-stats:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # No pip install step on purpose: bin/update_repo_stats.py uses only the
+      # standard library. This repository has twice been broken by an unpinned
+      # dependency shipping a breaking change, so a workflow that needs none is
+      # a workflow that cannot break that way.
+      - name: Refresh star and fork counts
+        id: refresh
+        env:
+          # The default token lifts the GitHub API rate limit from 60 requests
+          # per hour (per runner IP, shared with every other Actions user) to
+          # 5000. It only needs to read public repository metadata.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python bin/update_repo_stats.py
+
+      - name: Configure Git
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+
+      - name: Commit and push if changed
+        id: commit
+        run: |
+          git add _data/repositories.yml
+          if git diff --staged --quiet; then
+            echo "ℹ️ Star counts unchanged; nothing to commit."
+            echo "ℹ️ Star counts unchanged." >> $GITHUB_STEP_SUMMARY
+            echo "pushed=false" >> $GITHUB_OUTPUT
+          else
+            git commit -m "Update repository star counts"
+            git push
+            echo "✅ _data/repositories.yml updated." >> $GITHUB_STEP_SUMMARY
+            echo "pushed=true" >> $GITHUB_OUTPUT
+          fi
+
+      # A push made with GITHUB_TOKEN deliberately does not trigger other
+      # workflows, so without this the new counts would sit in main unbuilt
+      # until the next manual push. workflow_dispatch is the documented
+      # exception. Same reasoning as in update-citations.yml.
+      - name: Trigger the deploy workflow
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"
