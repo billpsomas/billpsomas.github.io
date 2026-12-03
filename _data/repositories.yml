@@ -11,6 +11,24 @@
 # current by `.github/workflows/update-repo-stats.yml`, which runs weekly and
 # rewrites those two keys in place; add a repository without them and the next
 # run fills them in. Omit `language` for a repository with no code pushed yet.
+#
+# `datasets` works the same way, against the Hugging Face API instead: its
+# `downloads` and `likes` are refreshed by the same workflow. `downloads` is
+# the Hub's rolling 30-day figure, not a running total, so it goes down as well
+# as up — that is the Hub's number, not a bug here.
+
+datasets:
+  - dataset: billpsomas/icir
+    description: Instance-level composed image retrieval — 202 instances, ~750K images, 1,883 composed queries
+    venue: NeurIPS
+    year: 2025
+    downloads: 1228
+    likes: 9
+
+  - dataset: billpsomas/FCPrague
+    description: Open-vocabulary change localization across 20 years of aerial imagery of Prague
+    downloads: 15
+    likes: 0
 
 repos:
   - repo: TilemahosAravanis/MySAM

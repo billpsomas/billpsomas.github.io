@@ -1,0 +1,64 @@
+{% comment %}
+  One Hugging Face dataset card on /repositories/, rendered at build time from
+  the `datasets` list in `_data/repositories.yml`. Takes `dataset`, one entry of
+  that list.
+
+  Same shape as repo_card.liquid so the two sections read as one page. The
+  differences are deliberate: 🤗 instead of the GitHub mark, because Font
+  Awesome has no Hugging Face icon and the emoji is what the Hub itself uses;
+  and downloads/likes instead of stars/forks, because those are the figures the
+  Hub actually reports.
+{% endcomment %}
+
+{% assign parts = include.dataset.dataset | split: '/' %}
+{% assign owner = parts | first %}
+{% assign name = parts | last %}
+
+<a
+  class="repo-card"
+  href="https://huggingface.co/datasets/{{ include.dataset.dataset }}"
+  rel="external nofollow noopener"
+  target="_blank"
+>
+  <div class="repo-card-title">
+    <span class="repo-hf" aria-hidden="true">🤗</span>
+    <span class="repo-owner">{{ owner }}/</span><span class="repo-name">{{ name }}</span>
+  </div>
+
+  {% if include.dataset.description %}
+    <p class="repo-card-desc">{{ include.dataset.description }}</p>
+  {% endif %}
+
+  <div class="repo-card-meta">
+    <span class="repo-lang"> <span class="repo-lang-dot repo-lang-dot--hf"></span>Dataset </span>
+
+    {% if include.dataset.downloads %}
+      <span class="repo-stat" title="Downloads in the last 30 days">
+        <i class="fas fa-download" aria-hidden="true"></i>
+        {{ include.dataset.downloads -}}
+        <span class="sr-only">downloads in the last 30 days</span>
+      </span>
+    {% endif %}
+
+    {% if include.dataset.likes %}
+      <span class="repo-stat" title="Likes">
+        <i class="fas fa-heart" aria-hidden="true"></i>
+        {{ include.dataset.likes -}}
+        <span class="sr-only">likes</span>
+      </span>
+    {% endif %}
+
+    {% if include.dataset.venue %}
+      {% assign venue_meta = site.data.venues[include.dataset.venue] %}
+      {% if venue_meta.color and venue_meta.color != blank %}
+        {% assign venue_style = venue_meta.color | prepend: 'style="background-color:' | append: '"' %}
+      {% else %}
+        {% assign venue_style = '' %}
+      {% endif %}
+      <span class="repo-venue" {{ venue_style }}>
+        {{- include.dataset.venue -}}
+        {%- if include.dataset.year %} {{ include.dataset.year }}{% endif -%}
+      </span>
+    {% endif %}
+  </div>
+</a>

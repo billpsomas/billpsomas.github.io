@@ -10,11 +10,25 @@
 
 @use "variables" as v;
 
+.repo-section-title {
+  margin-top: 2.5rem;
+  margin-bottom: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--global-theme-color);
+
+  /* The first section heading follows the page description, which already has
+     its own bottom margin; no need to push it further down. */
+  &:first-of-type {
+    margin-top: 1.5rem;
+  }
+}
+
 .repo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   margin-bottom: 2rem;
 }
 
@@ -51,6 +65,15 @@
     i {
       margin-right: 0.45rem;
       color: var(--global-text-color-light);
+    }
+
+    /* The Hugging Face emoji stands in for the GitHub mark on dataset cards.
+       Nudged to sit on the same optical line as the Font Awesome glyph, which
+       renders smaller than an emoji at the same font-size. */
+    .repo-hf {
+      margin-right: 0.4rem;
+      font-size: 0.95em;
+      line-height: 1;
     }
 
     .repo-owner {
@@ -104,6 +127,12 @@
     height: 0.65rem;
     margin-right: 0.35rem;
     border-radius: 50%;
+  }
+
+  /* Hugging Face yellow, so a dataset card is identifiable at a glance even
+     where the language dot would otherwise sit. */
+  .repo-lang-dot--hf {
+    background-color: #ffd21e;
   }
 
   .repo-venue {
