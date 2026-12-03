@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-repositories",
           title: "repositories",
-          description: "Code released alongside my papers.",
+          description: "Datasets and code released alongside my papers.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/repositories/";
