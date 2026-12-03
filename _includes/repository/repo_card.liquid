@@ -1,0 +1,82 @@
+{% comment %}
+  One repository card on /repositories/, rendered entirely at build time from
+  `_data/repositories.yml`. Takes `repo`, one entry of that file's `repos` list.
+
+  The venue badge reuses the colours in `_data/venues.yml`, so a repository and
+  its paper carry the same colour on /repositories/ and /publications/.
+{% endcomment %}
+
+{% assign parts = include.repo.repo | split: '/' %}
+{% assign owner = parts | first %}
+{% assign name = parts | last %}
+
+{% assign dot = '#8b949e' %}
+{% case include.repo.language %}
+  {% when 'Python' %}
+    {% assign dot = '#3572A5' %}
+  {% when 'Jupyter Notebook' %}
+    {% assign dot = '#DA5B0B' %}
+  {% when 'C++' %}
+    {% assign dot = '#f34b7d' %}
+  {% when 'C' %}
+    {% assign dot = '#555555' %}
+  {% when 'Cuda' %}
+    {% assign dot = '#3A4E3A' %}
+  {% when 'JavaScript' %}
+    {% assign dot = '#f1e05a' %}
+  {% when 'MATLAB' %}
+    {% assign dot = '#e16737' %}
+  {% when 'Shell' %}
+    {% assign dot = '#89e051' %}
+{% endcase %}
+
+<a
+  class="repo-card"
+  href="https://github.com/{{ include.repo.repo }}"
+  rel="external nofollow noopener"
+  target="_blank"
+>
+  <div class="repo-card-title">
+    <i class="fab fa-github" aria-hidden="true"></i>
+    <span class="repo-owner">{{ owner }}/</span><span class="repo-name">{{ name }}</span>
+  </div>
+
+  {% if include.repo.description %}
+    <p class="repo-card-desc">{{ include.repo.description }}</p>
+  {% endif %}
+
+  <div class="repo-card-meta">
+    {% if include.repo.language %}
+      <span class="repo-lang"> <span class="repo-lang-dot" style="background-color: {{ dot }}"></span>{{ include.repo.language }} </span>
+    {% endif %}
+
+    {% if include.repo.stars %}
+      <span class="repo-stat" title="Stars">
+        <i class="fas fa-star" aria-hidden="true"></i>
+        {{ include.repo.stars -}}
+        <span class="sr-only">stars</span>
+      </span>
+    {% endif %}
+
+    {% if include.repo.forks %}
+      <span class="repo-stat" title="Forks">
+        <i class="fas fa-code-branch" aria-hidden="true"></i>
+        {{ include.repo.forks -}}
+        <span class="sr-only">forks</span>
+      </span>
+    {% endif %}
+
+    {% if include.repo.venue %}
+      {% assign venue_meta = site.data.venues[include.repo.venue] %}
+      {% if venue_meta.color and venue_meta.color != blank %}
+        {% assign venue_style = venue_meta.color | prepend: 'style="background-color:' | append: '"' %}
+      {% else %}
+        {% assign venue_style = '' %}
+      {% endif %}
+      <span class="repo-venue" {{ venue_style }}>
+        {{- include.repo.venue -}}
+        {%- if include.repo.year %} {{ include.repo.year }}{% endif -%}
+      </span>
+    {% endif %}
+  </div>
+</a>

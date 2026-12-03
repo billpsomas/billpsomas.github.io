@@ -1,0 +1,120 @@
+/*******************************************************************************
+ * Repository cards on /repositories/
+ *
+ * Rendered at build time from `_data/repositories.yml`; see
+ * `_includes/repository/repo_card.liquid`. Nothing here depends on an external
+ * image service, which is the point: the cards this replaced were images from
+ * github-readme-stats.vercel.app and went blank whenever that instance was
+ * rate-limited.
+ ******************************************************************************/
+
+@use "variables" as v;
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-decoration: none;
+    color: var(--global-text-color);
+  }
+
+  .repo-card-title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    line-height: 1.3;
+
+    i {
+      margin-right: 0.45rem;
+      color: var(--global-text-color-light);
+    }
+
+    .repo-owner {
+      color: var(--global-text-color-light);
+      font-weight: 400;
+    }
+
+    .repo-name {
+      color: var(--global-theme-color);
+      font-weight: 600;
+      word-break: break-word;
+    }
+  }
+
+  .repo-card-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--global-text-color-light);
+
+    /* Keep every card the same height regardless of description length. */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .repo-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--global-text-color-light);
+
+    i {
+      margin-right: 0.2rem;
+    }
+  }
+
+  .repo-lang {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .repo-lang-dot {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+  }
+
+  .repo-venue {
+    margin-left: auto;
+    padding: 0.12rem 0.5rem;
+    border-radius: 4px;
+    background-color: var(--global-text-color-light);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+}

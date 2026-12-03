@@ -1,12 +1,109 @@
-github_users:
-  - billpsomas
+# Cards on /repositories/ are rendered from this file by
+# `_includes/repository/repo_card.liquid`.
+#
+# Nothing is fetched when the page loads. The cards used to be images served by
+# github-readme-stats.vercel.app, and that public instance answers 503 often
+# enough that the whole page rendered as empty boxes. Everything below is baked
+# into the built page instead.
+#
+# `venue` is matched against `_data/venues.yml` for the badge colour; an unknown
+# venue still renders, just in the neutral colour. `stars` and `forks` are a
+# snapshot taken by hand (2026-12-03) — refresh them when you think of it, or
+# delete the keys and the card leaves the counts out. Omit `language` for a
+# repository that has no code pushed yet.
 
-repo_description_lines_max: 1
+repos:
+  - repo: TilemahosAravanis/MySAM
+    description: Personalized segmentation by inverting an object's identity into the prompt space of SAM3
+    venue: arXiv
+    year: 2026
+    stars: 11
+    forks: 0
 
-github_repos:
-  - billpsomas/efficient-probing
-  - billpsomas/metrix
-  - billpsomas/rscir
-  - billpsomas/simpool
-  - billpsomas/icir
-  - billpsomas/mars_crater_detection
+  - repo: TilemahosAravanis/Retrieve-and-Segment
+    description: Are a few examples enough to bridge the supervision gap in open-vocabulary segmentation?
+    language: Python
+    venue: CVPR
+    year: 2026
+    stars: 34
+    forks: 3
+
+  - repo: giorgospets/reglue
+    description: REGLUE your latents with global and local semantics for entangled diffusion
+    language: Python
+    venue: ECCV
+    year: 2026
+    stars: 14
+    forks: 0
+
+  - repo: billpsomas/efficient-probing
+    description: Attention, please! Revisiting attentive probing through the lens of efficiency
+    language: Python
+    venue: ICLR
+    year: 2026
+    stars: 44
+    forks: 0
+
+  - repo: billpsomas/icir
+    description: Instance-level composed image retrieval
+    language: Python
+    venue: NeurIPS
+    year: 2025
+    stars: 56
+    forks: 1
+
+  - repo: NikosEfth/freedom
+    description: Composed image retrieval for training-free domain conversion
+    language: Python
+    venue: WACV
+    year: 2025
+    stars: 45
+    forks: 1
+
+  - repo: billpsomas/rscir
+    description: Composed image retrieval for remote sensing
+    language: Python
+    venue: IGARSS
+    year: 2024
+    stars: 90
+    forks: 3
+
+  - repo: billpsomas/mars_crater_detection
+    description: Evaluation of resource-efficient crater detectors on embedded systems
+    language: C++
+    venue: IGARSS
+    year: 2024
+    stars: 15
+    forks: 0
+
+  - repo: billpsomas/simpool
+    description: Keep it SimPool — who said supervised transformers suffer from attention deficit?
+    language: Python
+    venue: ICCV
+    year: 2023
+    stars: 102
+    forks: 2
+
+  - repo: ellisalicante/OpenFilter
+    description: A framework to democratize research access to social media AR filters
+    language: Jupyter Notebook
+    venue: NeurIPS
+    year: 2022
+    stars: 13
+    forks: 2
+
+  - repo: gkakogeorgiou/attmask
+    description: What to hide from your students — attention-guided masked image modeling
+    language: Python
+    venue: ECCV
+    year: 2022
+    stars: 74
+    forks: 9
+
+  - repo: billpsomas/metrix
+    description: It takes two to tango — mixup for deep metric learning
+    language: Python
+    venue: ICLR
+    year: 2022
+    stars: 36
+    forks: 4
