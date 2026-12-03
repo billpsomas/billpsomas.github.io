@@ -71,7 +71,9 @@
        Nudged to sit on the same optical line as the Font Awesome glyph, which
        renders smaller than an emoji at the same font-size. */
     .repo-hf {
-      margin-right: 0.4rem;
+      /* Wider than the GitHub icon's 0.45rem: an emoji glyph carries almost no
+         side bearing of its own, so the same margin reads as cramped. */
+      margin-right: 0.6rem;
       font-size: 0.95em;
       line-height: 1;
     }
