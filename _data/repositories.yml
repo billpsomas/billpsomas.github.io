@@ -22,14 +22,14 @@ datasets:
     description: Instance-level composed image retrieval — 202 instances, ~750K images, 1,883 composed queries
     venue: NeurIPS
     year: 2025
-    downloads: 1228
+    downloads: 1206
     likes: 9
 
   # No `venue`: under review at CVPR 2027, so a badge would claim an acceptance
   # that has not happened. Add one once the decision lands.
   - dataset: billpsomas/FCPrague
     description: Open-vocabulary change localization across 20 years of aerial imagery of Prague
-    downloads: 15
+    downloads: 23
     likes: 0
 
 repos:
@@ -37,7 +37,7 @@ repos:
     description: Personalized segmentation by inverting an object's identity into the prompt space of SAM3
     venue: arXiv
     year: 2026
-    stars: 11
+    stars: 13
     forks: 0
 
   - repo: TilemahosAravanis/Retrieve-and-Segment
