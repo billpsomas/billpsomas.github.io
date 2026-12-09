@@ -244,6 +244,32 @@
       {% if entry.code %}
         <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
       {% endif %}
+      {% comment %}
+        `dataset` holds comma-separated Hugging Face dataset ids, each one
+        optionally prefixed with a display label and a pipe, as in
+        "i-CIR|billpsomas/icir" — without a label the button is named after the
+        part of the id following the slash. 🤗 marks them as Hub datasets, the
+        same signal the repositories page uses for the same thing.
+      {% endcomment %}
+      {% if entry.dataset %}
+        {% assign dataset_entries = entry.dataset | split: ',' %}
+        {% for dataset_entry in dataset_entries %}
+          {% assign dataset_parts = dataset_entry | strip | split: '|' %}
+          {% if dataset_parts.size > 1 %}
+            {% assign dataset_label = dataset_parts[0] | strip %}
+            {% assign dataset_id = dataset_parts[1] | strip %}
+          {% else %}
+            {% assign dataset_id = dataset_parts[0] | strip %}
+            {% assign dataset_label = dataset_id | split: '/' | last %}
+          {% endif %}
+          <a
+            href="https://huggingface.co/datasets/{{ dataset_id }}"
+            class="btn btn-sm z-depth-0"
+            role="button"
+            >🤗 {{ dataset_label -}}
+          </a>
+        {% endfor %}
+      {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
           <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button">Poster</a>

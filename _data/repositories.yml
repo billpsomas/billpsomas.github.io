@@ -18,26 +18,40 @@
 # as up — that is the Hub's number, not a bug here.
 
 datasets:
+  # The two FC* benchmarks carry no `venue` on purpose: their paper is on arXiv
+  # but under review at CVPR 2027, and Bill's call is that a badge would claim
+  # an acceptance that has not happened. Add one once the decision lands.
+  - dataset: billpsomas/FCEarth
+    description: Open-vocabulary change localization across 1,529 satellite sequences from around the world
+    downloads: 6
+    likes: 0
+
+  - dataset: billpsomas/FCPrague
+    description: Open-vocabulary change localization across 20 years of aerial imagery of Prague
+    downloads: 35
+    likes: 0
+
   - dataset: billpsomas/icir
     description: Instance-level composed image retrieval — 202 instances, ~750K images, 1,883 composed queries
     venue: NeurIPS
     year: 2025
-    downloads: 1206
+    downloads: 1515
     likes: 9
 
-  # No `venue`: under review at CVPR 2027, so a badge would claim an acceptance
-  # that has not happened. Add one once the decision lands.
-  - dataset: billpsomas/FCPrague
-    description: Open-vocabulary change localization across 20 years of aerial imagery of Prague
-    downloads: 23
-    likes: 0
-
 repos:
+  - repo: DionysisChristopoulos/changescan
+    description: Training-free open-vocabulary change localization in Earth observation
+    language: Python
+    venue: arXiv
+    year: 2026
+    stars: 8
+    forks: 0
+
   - repo: TilemahosAravanis/MySAM
     description: Personalized segmentation by inverting an object's identity into the prompt space of SAM3
     venue: arXiv
     year: 2026
-    stars: 13
+    stars: 15
     forks: 0
 
   - repo: TilemahosAravanis/Retrieve-and-Segment
@@ -45,7 +59,7 @@ repos:
     language: Python
     venue: CVPR
     year: 2026
-    stars: 34
+    stars: 35
     forks: 3
 
   - repo: giorgospets/reglue
