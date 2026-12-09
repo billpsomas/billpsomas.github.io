@@ -186,3 +186,13 @@
 .citation-number {
   color: var(--global-theme-color);
 }
+
+// The 🤗 on a dataset button, matching the dataset cards on the repositories
+// page. Same reasoning as `.repo-hf` there: an emoji glyph carries almost no
+// side bearing of its own, so a plain space reads as cramped — more so here,
+// where the button text is uppercased and letter-spaced.
+.publications .btn .dataset-hf {
+  margin-right: 0.4rem;
+  font-size: 0.95em;
+  line-height: 1;
+}
