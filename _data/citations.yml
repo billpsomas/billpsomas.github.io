@@ -1,20 +1,24 @@
 metadata:
-  last_updated: '2026-12-09'
+  last_updated: '2026-12-14'
 papers:
   qiDVfC4AAAAJ:3fE2CSJIrl8C:
     citations: 5
     title: REGLUE Your Latents with Global and Local Semantics for Entangled Diffusion
+    year: '2026'
+  qiDVfC4AAAAJ:4DMP91E08xMC:
+    citations: 0
+    title: 'Finding Changes on Earth: Open-Vocabulary Change Localization in Earth Observation'
     year: '2026'
   qiDVfC4AAAAJ:4TOpqqG69KYC:
     citations: 0
     title: Geometry-Preserving Dimensionality Reduction for Text Embeddings
     year: '2027'
   qiDVfC4AAAAJ:5nxA0vEk-isC:
-    citations: 18
+    citations: 19
     title: Attention, Please! Revisiting Attentive Probing Through the Lens of Efficiency
     year: '2026'
   qiDVfC4AAAAJ:9yKSN-GCB0IC:
-    citations: 232
+    citations: 233
     title: 'What to Hide from Your Students: Attention-Guided Masked Image Modeling'
     year: '2022'
   qiDVfC4AAAAJ:LkGwnXOMwfcC:
@@ -22,7 +26,7 @@ papers:
     title: Evaluation of Resource-Efficient Crater Detectors on Embedded Systems
     year: '2024'
   qiDVfC4AAAAJ:MXK_kJrjxJIC:
-    citations: 22
+    citations: 24
     title: Instance-Level Composed Image Retrieval
     year: '2025'
   qiDVfC4AAAAJ:ULOm3_A8WrAC:
@@ -34,7 +38,7 @@ papers:
     title: 'OpenFilter: A Framework to Democratize Research Access to Social Media AR Filters'
     year: '2022'
   qiDVfC4AAAAJ:W7OEmFMy1HYC:
-    citations: 32
+    citations: 33
     title: 'Keep It SimPool: Who Said Supervised Transformers Suffer from Attention Deficit?'
     year: '2023'
   qiDVfC4AAAAJ:YOwf2qJgpHMC:
@@ -42,7 +46,7 @@ papers:
     title: The drought-alert decision support system for water resources management
     year: '2020'
   qiDVfC4AAAAJ:_FxGoFyzp5QC:
-    citations: 28
+    citations: 29
     title: Composed Image Retrieval for Remote Sensing
     year: '2024'
   qiDVfC4AAAAJ:_kc_bZDykSQC:
