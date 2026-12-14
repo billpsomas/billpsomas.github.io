@@ -156,6 +156,11 @@ ninja.data = [{
           description: "I started a one-month MSCA secondment at AImageLab, University of Modena and Reggio Emilia.",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_21/";
+            },},{id: "news-seminar-at-the-modena-ellis-unit",
+          title: 'Seminar at the Modena ELLIS Unit',
+          description: "I give the opening seminar of the Modena ELLIS Unit seminar series, on ranking images, masks and changes with vision-language models.",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_22/";
             },},{id: "teachings-advanced-deep-learning",
           title: 'Advanced Deep Learning',
           description: "Advanced Deep Learning (BEV033DLA) covers the algorithmic and theoretical foundations of deep neural networks, in the Open Informatics master’s program at CTU in Prague.",
