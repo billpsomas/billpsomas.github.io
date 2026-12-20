@@ -19,8 +19,8 @@ social: true # includes social icons at the bottom of the page
 announcements:
   enabled: true # includes a list of news items
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: # blank = show every featured item; `featured_only` below is what curates the list
-  featured_only: true # only show news with `featured: true`; /news/ still lists everything
+  limit: 10 # the ten most recent items; /news/ still lists everything
+  featured_only: false # show the newest news rather than a curated set of highlights
 
 latest_posts:
   enabled: false
