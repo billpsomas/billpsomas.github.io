@@ -158,9 +158,14 @@ ninja.data = [{
               window.location.href = "/news/announcement_21/";
             },},{id: "news-seminar-at-the-modena-ellis-unit",
           title: 'Seminar at the Modena ELLIS Unit',
-          description: "I give the opening seminar of the Modena ELLIS Unit seminar series, on ranking images, masks and changes with vision-language models.",
+          description: "I gave the opening seminar of the Modena ELLIS Unit seminar series, on ranking images, masks and changes with vision-language models.",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_22/";
+            },},{id: "news-accepted-to-iclr-2027-global-average-precision-for-representation-learning",
+          title: 'Accepted to ICLR 2027 — Global Average Precision for Representation Learning 🎉',
+          description: "Our paper on global average precision as a training loss has been accepted to ICLR 2027.",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_23/";
             },},{id: "teachings-advanced-deep-learning",
           title: 'Advanced Deep Learning',
           description: "Advanced Deep Learning (BEV033DLA) covers the algorithmic and theoretical foundations of deep neural networks, in the Open Informatics master’s program at CTU in Prague.",
