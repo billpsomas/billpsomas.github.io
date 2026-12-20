@@ -1,0 +1,85 @@
+/*******************************************************************************
+ * The RAVIOLI journey timeline on /ravioli/
+ *
+ * Cards are generated from papers.bib by `_layouts/ravioli_card.liquid`, one
+ * per `ravioli={true}` entry, oldest first. Nothing here is hand-maintained:
+ * adding a paper to the bibliography adds a stop to the timeline.
+ ******************************************************************************/
+
+@use "variables" as v;
+
+.journey {
+  margin: 1.5rem 0 2.5rem;
+
+  /* jekyll-scholar wraps every rendered entry in `<ol class="bibliography">`,
+     which the publication list below styles as a list. Here it is the grid. */
+  ol.bibliography {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      margin: 0;
+      padding: 0;
+    }
+  }
+}
+
+.journey-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0.85rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+a.journey-card:hover {
+  border-color: var(--global-theme-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-decoration: none;
+  color: var(--global-text-color);
+}
+
+.journey-venue {
+  align-self: flex-start;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  /* Overridden inline per venue from `_data/venues.yml`, the same colours the
+     publication badges use. The theme colour is the fallback for a venue with
+     no entry there. */
+  background-color: var(--global-theme-color);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.journey-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  /* The previews are wide figures on white. `contain` would letterbox them
+     inside the card; `cover` crops to a consistent band instead, which is what
+     keeps the row of cards level. */
+  object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  background-color: #fff;
+}
+
+.journey-title {
+  font-size: 0.85rem;
+  line-height: 1.35;
+}

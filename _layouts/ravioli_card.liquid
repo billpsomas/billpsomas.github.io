@@ -1,0 +1,46 @@
+{% comment %}
+  One stop on the RAVIOLI journey timeline, rendered once per bibliography
+  entry by the `--template ravioli_card` call on /ravioli/. Driven by the same
+  `ravioli={true}` field as the publication list below it, so a paper added to
+  papers.bib appears in both without touching this file.
+
+  The card links to the paper's project page, falling back to arXiv and then to
+  the code repository. An entry with none of the three — the EACL paper has no
+  public link yet — renders as a plain card rather than a link to nowhere.
+{% endcomment %}
+
+{% assign venue_meta = site.data.venues[entry.abbr] %}
+{% if venue_meta.color and venue_meta.color != blank %}
+  {% assign venue_style = venue_meta.color | prepend: 'style="background-color:' | append: '"' %}
+{% else %}
+  {% assign venue_style = '' %}
+{% endif %}
+
+{% if entry.project %}
+  {% assign card_url = entry.project %}
+{% elsif entry.arxiv %}
+  {% assign card_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
+{% elsif entry.code %}
+  {% assign card_url = entry.code %}
+{% else %}
+  {% assign card_url = '' %}
+{% endif %}
+
+{% capture card_body %}
+  <span class="journey-venue" {{ venue_style }}>{{ entry.abbr }} {{ entry.year }}</span>
+  {% if entry.preview %}
+    <img
+      class="journey-thumb"
+      src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
+      alt=""
+      loading="lazy"
+    />
+  {% endif %}
+  <span class="journey-title">{{ entry.title }}</span>
+{% endcapture %}
+
+{% if card_url != '' %}
+  <a class="journey-card" href="{{ card_url }}">{{ card_body }}</a>
+{% else %}
+  <div class="journey-card journey-card--plain">{{ card_body }}</div>
+{% endif %}

@@ -39,7 +39,11 @@ A learned combination has a practical consequence worth stating plainly: adaptin
 
 ## Publications
 
-Work published with RAVIOLI's support:
+Work published with RAVIOLI's support, oldest first:
+
+<div class="journey">
+  {% bibliography --group_by none --sort_by year --order ascending --query @*[ravioli=true]* --template ravioli_card %}
+</div>
 
 <div class="publications">
   {% bibliography --group_by none --query @*[ravioli=true]* %}
