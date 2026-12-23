@@ -166,6 +166,16 @@ ninja.data = [{
           description: "Our paper on global average precision as a training loss has been accepted to ICLR 2027.",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_23/";
+            },},{id: "news-cegis-workshop-accepted-at-cvpr-2027",
+          title: 'CEGIS Workshop Accepted at CVPR 2027',
+          description: "CEGIS, the 3rd Workshop on Critical Evaluation of Generative Models and their Impact on Society, was accepted at CVPR 2027. I am on the organizing committee.",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_24/";
+            },},{id: "news-ragu-workshop-accepted-at-cvpr-2027",
+          title: 'RAGU Workshop Accepted at CVPR 2027 🎉',
+          description: "RAGU, the 1st Workshop on Retrieval-Augmented Generation and Understanding, was accepted at CVPR 2027. I am the primary organizer.",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_25/";
             },},{id: "teachings-advanced-deep-learning",
           title: 'Advanced Deep Learning',
           description: "Advanced Deep Learning (BEV033DLA) covers the algorithmic and theoretical foundations of deep neural networks, in the Open Informatics master’s program at CTU in Prague.",
