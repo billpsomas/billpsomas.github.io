@@ -45,6 +45,14 @@ Work published with RAVIOLI's support:
   {% bibliography --group_by none --query @*[ravioli=true]* %}
 </div>
 
+## Workshop
+
+[RAGU](https://ragu-workshop.github.io/), the 1st Workshop on Retrieval-Augmented Generation and Understanding, is RAVIOLI's workshop. The proposal committed to organizing one in the project's second year, co-located with CVPR, and RAGU was accepted as a half-day workshop at CVPR 2027 in Seattle.
+
+It puts the project's question to the wider field: when should a vision model rely on its parameters, and when should it look things up? The program combines visual understanding and visual generation, with keynotes by Alexei A. Efros, Björn Ommer, Yuki M. Asano, Akari Asai and Sangdoo Yun, spotlight talks, a poster session and an open call for papers.
+
+I am the primary organizer, together with Sara Sarto, Nicola Messina, Xu Zheng, Marcella Cornia, Giorgos Tolias, Gabriela Csurka and Mohamed Elhoseiny. The workshop takes place on June 20 or 21, 2027, with the exact day to be announced.
+
 ## Project facts
 
 <table class="project-facts">

@@ -4,7 +4,7 @@ cv:
   email: vasileios.psomas@fel.cvut.cz
   location: Prague, Czech Republic
   image: ""
-  summary: MSCA Postdoctoral Fellow at the Visual Recognition Group of Czech Technical University in Prague, working with Giorgos Tolias on RAVIOLI (Retrieval-Augmented VIsion-Language Models for Open-vocabulary LocalizatIon). My research focuses on visual and multimodal representation learning, with eight papers at CVPR, ICCV, ECCV, ICLR and NeurIPS. I am affiliated with the Good AI Lab and a member of the ELLIS Society, where I serve as an evaluator for the ELLIS PhD program. I am an Area Chair for ICLR 2027 and ICML 2027.
+  summary: MSCA Postdoctoral Fellow at the Visual Recognition Group of Czech Technical University in Prague, working with Giorgos Tolias on RAVIOLI (Retrieval-Augmented VIsion-Language Models for Open-vocabulary LocalizatIon). My research focuses on visual and multimodal representation learning, with nine papers at CVPR, ICCV, ECCV, ICLR and NeurIPS. I am affiliated with the Good AI Lab and a member of the ELLIS Society, where I serve as an evaluator for the ELLIS PhD program. I am an Area Chair for ICLR 2027 and ICML 2027, and the primary organizer of the RAGU workshop at CVPR 2027.
 
   social_networks:
     - network: X
@@ -66,7 +66,7 @@ cv:
         end_date: present
         summary: Conducting research in computer vision and vision-language learning.
         highlights:
-          - 4 publications in A* conferences (NeurIPS, ICLR, CVPR, ECCV)
+          - 5 publications in A* conferences (NeurIPS, ICLR, CVPR, ECCV)
           - Awarded the MSCA Postdoctoral Fellowship 2024 (score 98/100) for the project RAVIOLI
           - MSCA secondment at AImageLab, University of Modena and Reggio Emilia, Modena, Italy, hosted by Rita Cucchiara and Lorenzo Baraldi (November–December 2026)
 
@@ -148,6 +148,10 @@ cv:
         summary: Awarded with a score of 98/100 for the project RAVIOLI.
 
     Academic Service:
+      - label: 2026
+        details: Primary Organizer, RAGU workshop (Retrieval-Augmented Generation and Understanding) at CVPR 2027
+      - label: 2026
+        details: Organizing Committee, CEGIS workshop (Critical Evaluation of Generative Models and their Impact on Society) at CVPR 2027
       - label: 2026
         details: Area Chair, International Conference on Machine Learning (ICML) 2027
       - label: 2026
