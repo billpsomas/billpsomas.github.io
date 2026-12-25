@@ -9,10 +9,6 @@ papers:
     citations: 0
     title: 'Finding Changes on Earth: Open-Vocabulary Change Localization in Earth Observation'
     year: '2026'
-  qiDVfC4AAAAJ:4TOpqqG69KYC:
-    citations: 0
-    title: Geometry-Preserving Dimensionality Reduction for Text Embeddings
-    year: '2027'
   qiDVfC4AAAAJ:5nxA0vEk-isC:
     citations: 22
     title: Attention, Please! Revisiting Attentive Probing Through the Lens of Efficiency
@@ -41,6 +37,10 @@ papers:
     citations: 33
     title: 'Keep It SimPool: Who Said Supervised Transformers Suffer from Attention Deficit?'
     year: '2023'
+  qiDVfC4AAAAJ:Wp0gIr-vW9MC:
+    citations: 0
+    title: On Post-Hoc Dimensionality Reduction of Text Embeddings
+    year: '2027'
   qiDVfC4AAAAJ:YOwf2qJgpHMC:
     citations: 7
     title: The drought-alert decision support system for water resources management
